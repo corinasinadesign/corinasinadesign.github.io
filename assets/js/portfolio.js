@@ -2808,11 +2808,6 @@
     }
     root.style.overflow = 'hidden';
     const fast = !!AS.calm, D = v => fast ? 30: v;
-    let ok = false, shown = 0, end = false;
-    const t0 = performance.now(), rdy = () => ok = true;
-    Promise.all([document.fonts ? document.fonts.ready: 0, new Promise(r => document.readyState === 'complete' ? r(): addEventListener('load',
-    r))]).then(rdy);
-    setTimeout(rdy, 7000);
     const jag = [];
     {
       let sd = 3;
@@ -2820,33 +2815,57 @@
       for (let k = 40; k >= 0; k--) jag.push((k / 40 * 100).toFixed(1) + '% calc(100% - ' + (2 + r() * 20).toFixed(1) + 'px)')
     }
     ld.style.clipPath = 'polygon(0 0,100% 0,' + jag.join(',') + ')';
-    function tick(now) {
-      const tgt = fast ? 100: Math.min((now - t0) / 2300, 1) * (ok ? 100: 88);
-      if (fast) shown = 100;
-      if (shown < tgt) shown = Math.min(tgt, shown + Math.max(.25, (tgt - shown) * .08));
-      const p = shown / 100;
-      n.textContent = Math.floor(shown);
-      n.style.fontVariationSettings = `'wght' ${(200+p*600)|0},'wdth' ${(75+p*25)|0}`;
-      sh.style.borderRadius = (50 - p * 40) + '%';
-      sh.style.transform = `translateY(-50%) rotate(${p*270}deg) scale(${.35+p*.65})`;
-      if (shown >= 99.9 && !end) {
-        end = true;
-        n.textContent = 100;
-        setTimeout(() => {
-          ld.classList.add('out');
-          setTimeout(startSite, D(450));
-          setTimeout(() => {
-            ld.classList.add('gone');
-            root.style.overflow = '';
-            SITE_READY = true;
-            afkBump()
-          }, D(1200))
-        }, D(400));
-        return
-      }
-      requestAnimationFrame(tick)
+    // Il DOM è già disponibile: lo script è defer. Le immagini lazy sono escluse.
+    const images = Array.from(document.images).filter(img =>
+      img.loading !== 'lazy' && (img.currentSrc || img.hasAttribute('src') || img.hasAttribute('srcset'))
+    );
+    const total = 3 + images.length; // DOM, font, evento load e immagini iniziali
+    let completed = 0, closed = false;
+    function closeIntro() {
+      if (closed) return;
+      closed = true;
+      clearTimeout(fallback);
+      ld.classList.add('out');
+      setTimeout(startSite, D(450));
+      setTimeout(() => {
+        ld.classList.add('gone');
+        root.style.overflow = '';
+        SITE_READY = true;
+        afkBump();
+      }, D(1200));
     }
-    requestAnimationFrame(tick)
+    function completeStep() {
+      if (closed) return;
+      const p = ++completed / total;
+      const percent = Math.floor(100 * completed / total);
+      n.textContent = percent;
+      ld.setAttribute('aria-valuenow', percent);
+      n.style.fontVariationSettings = "'wght' " + Math.round(200 + p * 600) + ",'wdth' " + Math.round(75 + p * 25);
+      sh.style.borderRadius = (50 - p * 40) + '%';
+      sh.style.transform = 'translateY(-50%) rotate(' + (p * 270) + 'deg) scale(' + (.35 + p * .65) + ')';
+      if (completed === total) closeIntro();
+    }
+    // Se una richiesta resta sospesa, apri il sito con l'ultimo valore misurato.
+    const fallback = setTimeout(closeIntro, 7000);
+    completeStep();
+    for (const img of images) {
+      if (img.complete) completeStep();
+      else {
+        const settled = () => {
+          img.removeEventListener('load', settled);
+          img.removeEventListener('error', settled);
+          completeStep();
+        };
+        img.addEventListener('load', settled);
+        img.addEventListener('error', settled);
+      }
+    }
+    // Il layout individua i font effettivamente utilizzati dalla pagina.
+    ld.getBoundingClientRect();
+    if (document.fonts) document.fonts.ready.then(completeStep);
+    else completeStep();
+    if (document.readyState === 'complete') completeStep();
+    else window.addEventListener('load', completeStep, {once:true});
   })();
   // Grana del sito: sul poster non deve esserci. Il "buco" nell'overlay segue la posizione reale del foglio.
   let lhK = '';
