@@ -4273,3 +4273,51 @@ html[data-theme="dark"] .case-book-button, html.a-hc .case-book-button { --book-
   text-decoration:underline;
   text-underline-offset:.3em;
 }
+
+html.lab-on .site-footer { display:none; }
+
+@media (max-width:1199px) {
+  .lab-mobile-panel { flex-direction:column; }
+  html.lab-on.lab-mobile .lab {
+    --workspace-min:300px;
+    min-height:max(var(--lab-viewport-height,100dvh),calc(var(--header-height,88px) + var(--workspace-min) + 24px + env(safe-area-inset-bottom,0px)));
+  }
+  .lab-mobile-workspace { min-height:var(--workspace-min); }
+}
+@media (max-width:699px) and (min-height:561px), (max-width:559px) {
+  html.lab-on.lab-mobile .lab {
+    height:auto; min-height:100svh; overflow:visible;
+    padding:calc(var(--header-height,88px) + 12px) 16px max(16px,env(safe-area-inset-bottom));
+  }
+  .lab-mobile-workspace,html.lab-short .lab-mobile-workspace {
+    position:relative; inset:auto; height:auto; min-height:0; gap:8px;
+    grid-template-rows:auto clamp(230px,38svh,360px) auto auto auto;
+  }
+  .lab-mobile-panel { max-height:none; overflow:visible; }
+  .lab-mobile-panels { overflow:visible; }
+  .lab-mobile-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .lab-mobile-preview { padding:2px; }
+}
+@media (max-width:760px) {
+  .hero { height:160svh; }
+  .man { height:165svh; }
+  .proj .stick {
+    position:relative; height:auto; min-height:0; overflow:visible;
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+    gap:20px 8px; padding:48px 0;
+  }
+  .proj h2,.proj .mlink { position:static; margin:0; }
+  .proj h2 { margin-left:16px; }
+  .proj .mlink { grid-column:2; grid-row:1; margin-right:16px; }
+  .proj .track {
+    grid-column:1/-1; grid-row:2; width:100%; min-width:0;
+    padding:0 16px 6px; gap:12px; overflow-x:auto; scroll-snap-type:x proximity;
+    scroll-padding-inline:16px; overscroll-behavior-x:contain; will-change:auto;
+  }
+  .proj .card { width:min(82vw,430px); height:clamp(230px,46svh,420px); scroll-snap-align:start; }
+  .proj .pbar { position:static; grid-column:1/-1; margin:0 16px; width:auto; }
+  .stp { padding-bottom:32px; }
+  .stp .sc { position:relative; top:auto; min-height:0; height:auto; gap:24px; margin-bottom:16px; }
+  .stp .sc:last-child { margin-bottom:0; }
+  .stp + .tlp { padding-top:32px; }
+}
