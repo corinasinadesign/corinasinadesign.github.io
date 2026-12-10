@@ -1639,7 +1639,7 @@
   };
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
   let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mobileBand = matchMedia('(max-width:760px), (hover:none)');
+  const mobileLayout = matchMedia('(max-width:760px), (hover:none)');
   const hoverInput = matchMedia('(hover: hover) and (pointer: fine)');
   let touch = !hoverInput.matches;
   hoverInput.addEventListener('change', () => {
@@ -1890,7 +1890,7 @@
         w.style.opacity = reduce ? 1 : .14 + .86 * clamp((mp * 1.25 - i / n) * 9)
       });
       // fascia scorrevole, guidata dalla velocità di scroll
-      if (!reduce && !mobileBand.matches) {
+      if (!reduce && !mobileLayout.matches) {
         const sp = 1.4 + dy * .5;
         const w1 = r1.firstElementChild.scrollWidth / 2;
         if (w1 > 0) {
@@ -2038,31 +2038,21 @@
   }
   const SC = [...document.querySelectorAll('.sc')], TR = [...document.querySelectorAll('.tr')], face = $('#face'), eyes = [...document.querySelectorAll('.eye')],
   mouth = $('.mouth');
-  let touchLookUntil = 0;
-  let touchX = 0, touchY = 0;
-  function followFinger(event) {
-    if (reduce || !event.touches.length) return;
-    touchX = event.touches[0].clientX;
-    touchY = event.touches[0].clientY;
-    touchLookUntil = performance.now() + 1200;
-  }
-  for (const type of ['touchstart', 'touchmove']) {
-    face.closest('.ah').addEventListener(type, followFinger, {passive:true});
-  }
-  function aboutFrame(t, vel) {
-    pump(at, t);
-    const finger = touch && !reduce && t < touchLookUntil;
+  function animateFace(t, vel) {
     const fr = face.getBoundingClientRect(), fx = fr.left + fr.width / 2, fy = fr.top + fr.height / 2;
-    const tx = finger ? touchX : act ? mx : fx + Math.cos(t / 1050) * fr.width;
-    const ty = finger ? touchY : act ? my : fy + Math.sin(t / 1550) * fr.height * .65;
+    const tx = act ? mx : fx + Math.cos(t / 1050) * fr.width;
+    const ty = act ? my : fy + Math.sin(t / 1550) * fr.height * .65;
     eyes.forEach(e => {
       const r = e.getBoundingClientRect(), a = Math.atan2(ty - (r.top + r.height / 2), tx - (r.left + r.width / 2)), d = r.width * .25;
       e.firstElementChild.style.transform = reduce ? '' : `translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`;
     });
     if (reduce) face.style.transform = '';
-    else if (touch) face.style.transform = `translate(${Math.sin(t/1100)*14}px,${Math.cos(t/850)*10}px) rotate(${Math.sin(t/1100)*10}deg)`;
     else face.style.transform = `translateY(${Math.sin(t/900)*8}px) rotate(${clamp(sy/vh)*35}deg)`;
     mouth.style.height = (reduce ? 6 : 6 + clamp(Math.abs(vel) * .12, 0, 26)) + '%';
+  }
+  function aboutFrame(t, vel) {
+    pump(at, t);
+    if (!mobileLayout.matches) animateFace(t, vel);
     SC.forEach((c, i) => {
       const nx = SC[i + 1];
       if (!nx) return;

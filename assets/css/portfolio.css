@@ -237,8 +237,8 @@ h1.free .l {
 
 #r1 .row > span { flex:none; padding-inline-end:.25em; }
 @media (max-width:760px), (hover:none) {
-  #r1 { overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:none; will-change:auto; }
-  #r1::-webkit-scrollbar { display:none; }
+  #band, #face { display:none; }
+  #p-chi-sono .ah { min-height:auto; grid-template-columns:1fr; padding-bottom:48px; }
 }
 
 .proj .stick {
@@ -4315,10 +4315,3 @@ html.lab-on .site-footer { display:none; }
   .stp + .tlp { padding-top:32px; }
 }
 
-@keyframes portrait-blink {
-  0%, 44%, 48%, 100% { transform:scaleY(1); }
-  46% { transform:scaleY(.12); }
-}
-@media (hover:none) {
-  html:not(.a-calm) #face .eye { animation:portrait-blink 4s ease-in-out infinite; }
-}
