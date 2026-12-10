@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verifica mobile del portfolio</title>
+<style>
+  body { margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column; font:16px/1.4 system-ui; background:white; color:#12123a }
+  header { padding:12px }
+  p { margin:.4em 0 }
+  iframe { flex:1; width:100%; border:0; min-height:0 }
+</style>
+<header><strong>Verifica mobile del portfolio</strong>
+<p id="result" role="status">Pagina di verifica aperta. In attesa dello script.</p>
+</header>
+<iframe title="Portfolio in verifica"></iframe>
+<script>
+  const result = document.querySelector('#result');
+  const preview = document.querySelector('iframe');
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  async function locate(selector) {
+    for (let i = 0; i < 150; i++) {
+      const el = preview.contentDocument.querySelector(selector);
+      if (el && el.getBoundingClientRect().height) return el;
+      await wait(200);
+    }
+    throw new Error('La sezione richiesta non è comparsa entro 30 secondi.');
+  }
+  async function movement(el) {
+    el.scrollIntoView({block:'center', behavior:'instant'});
+    await wait(500);
+    let prev = el.getBoundingClientRect(), total = 0;
+    for (let i = 0; i < 12; i++) {
+      await wait(250);
+      const rect = el.getBoundingClientRect();
+      total += Math.hypot(rect.left-prev.left, rect.top-prev.top);
+      prev = rect;
+    }
+    return Math.round(total);
+  }
+  async function test() {
+    result.textContent = 'Apro la home…';
+    preview.src = './index.html?verifica-mobile=2#/home';
+    const band = await locate('body:has(#ld.gone) #r1 .row > span');
+    result.textContent = 'Misuro la fascia. Lascia il dito sollevato.';
+    const bandPx = await movement(band);
+    const reduced = preview.contentDocument.documentElement.classList.contains('a-calm');
+    result.textContent = 'Fascia ' + bandPx + ' px. Apro Chi sono…';
+    preview.contentWindow.location.hash = '/chi-sono';
+    const face = await locate('#face');
+    const facePx = await movement(face);
+    result.textContent = 'Fascia ' + bandPx + ' px · Viso ' + facePx +
+      ' px · Movimento ridotto ' + (reduced ? 'attivo' : 'disattivato') + '.';
+  }
+  test().catch(error => { result.textContent += ' ' + error.message; });
+</script>
+</html>
