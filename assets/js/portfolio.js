@@ -1791,27 +1791,6 @@
   let sy = scrollY, last = scrollY, x1 = 0, curBg = '';
   let orbEntry = 0, orbProgress = 0, orbLastTime = null;
   const hs = $('#hs'), r1 = $('#r1'), pb = $('#pb'), orb = $('#orb'), big = $('#big'), band = $('#band');
-  let bandTouched = false, bandResumeAt = 0, bandLastFrame = 0, bandRemainder = 0;
-  r1.addEventListener('touchstart', () => { bandTouched = true; }, {passive:true});
-  function releaseBand(event) {
-    bandTouched = event.touches.length > 0;
-    bandResumeAt = performance.now() + 1200;
-  }
-  r1.addEventListener('touchend', releaseBand, {passive:true});
-  r1.addEventListener('touchcancel', releaseBand, {passive:true});
-  mobileBand.addEventListener('change', () => { r1.scrollLeft = 0; });
-
-  function scrollMobileBand(t, dy) {
-    const elapsed = Math.min(t - bandLastFrame, 50);
-    bandLastFrame = t;
-    if (reduce || bandTouched || t < bandResumeAt || sy + vh < band._t || sy > band._t + band._h) return;
-    const period = r1.firstElementChild.firstElementChild.getBoundingClientRect().width;
-    if (!period) return;
-    const distance = elapsed * .075 + Math.min(Math.abs(dy), 120) * .4 + bandRemainder;
-    const step = Math.floor(distance);
-    bandRemainder = distance - step;
-    if (step) r1.scrollLeft = (r1.scrollLeft + step) % period;
-  }
   const aboutCopy = $('.about-intro-copy');
   let lastPalette = '';
   function channels(hex) {
@@ -1922,7 +1901,6 @@
       } else {
         r1.style.transform = '';
         band.style.transform = '';
-        if (mobileBand.matches) scrollMobileBand(t, dy);
       }
       // progetti: scroll orizzontale con parallasse
       const pp = stickP(M.proj), dist = tw - vw;
