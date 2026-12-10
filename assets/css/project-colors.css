@@ -1,0 +1,18 @@
+#p-progetto[data-project="moete"], .static-portfolio #moete, [data-book="moete"] { --case-ink: #650c2f; --case-paper: #f5dce4; }
+#p-progetto[data-project="somnia"], .static-portfolio #somnia, [data-book="somnia"] { --case-ink: #65429b; --case-paper: #e5dff7; }
+#p-progetto[data-project="tokyo-project"], .static-portfolio #tokyo-project, [data-book="tokyo"] { --case-ink: #245c62; --case-paper: #d6e8e5; }
+#p-progetto[data-project="musicultura"], .static-portfolio #musicultura, [data-book="musicultura"] { --case-ink: #b32126; --case-paper: #f9e2da; }
+#p-progetto[data-project="ragione-e-sentimento"], .static-portfolio #ragione-e-sentimento, [data-book="austen"] { --case-ink: #36563e; --case-paper: #e0e8d9; }
+#p-progetto[data-project="floravie"], .static-portfolio #floravie, [data-book="floravie"] { --case-ink: #57528e; --case-paper: #e1e7f5; }
+#p-progetto[data-project="gran-sasso"], .static-portfolio #gran-sasso, [data-book="gran-sasso"], [data-book="gran-sasso-ricerca"] { --case-ink: #792b46; --case-paper: #e8dbdf; }
+#p-progetto[data-project="timeless-with-chupa-chups"], .static-portfolio #timeless-with-chupa-chups, [data-book="chupa"] { --case-ink: #a93a16; --case-paper: #ffedbb; }
+#p-progetto[data-project="il-piccolo-principe"], .static-portfolio #il-piccolo-principe, [data-book="principito"] { --case-ink: #875020; --case-paper: #f4dfbd; }
+
+[data-book] {
+  --book-bg:var(--case-paper,#12123a);
+  --book-fg:var(--case-ink,#f1eeff);
+}
+html[data-theme="dark"] [data-book]:not([data-book="portfolio"]) {
+  --book-bg:color-mix(in srgb,var(--case-ink) 28%,#141519);
+  --book-fg:color-mix(in srgb,var(--case-ink) 32%,white);
+}

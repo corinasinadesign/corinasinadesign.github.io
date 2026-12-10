@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book · Corina Sina</title>
+  <link rel="icon" href="assets/images/favicon.svg?v=2">
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/project-colors.css?v=3">
+  <link rel="stylesheet" href="assets/css/book.css?v=12">
+  <script defer src="assets/js/book-links.js"></script>
+  <script defer src="assets/js/book.js?v=19"></script>
+</head>
+<body>
+  <main class="book-layout">
+    <div id="desk"><div id="spread"></div></div>
+    <section id="reading" aria-label="Lettura della tavola" tabindex="0" hidden></section>
+  </main>
+  <footer>
+    <button id="prev" type="button" aria-label="Pagina precedente">←</button>
+    <label><span id="page-label">Pagina</span> <select id="jump"></select></label>
+    <span id="count"></span>
+    <button id="mode" type="button">Pagina singola</button><button id="zoom" type="button" aria-pressed="false">Zoom</button>
+    <button id="read-page" type="button" aria-controls="reading" aria-expanded="false">Leggi il testo</button>
+    <a id="pdf" href="assets/books/portfolio-it.pdf" hidden>PDF ↗</a>
+    <button id="next" type="button" aria-label="Pagina successiva">→</button>
+  <span class="sr" role="status" id="status"></span></footer>
+  <noscript><p>Per sfogliare i book dei progetti, attiva JavaScript. Puoi anche <a href="portfolio-static.html#static-progetti">leggere le schede progetto</a> o <a href="assets/books/portfolio-it.pdf">aprire il portfolio completo in PDF</a>.</p></noscript>
+</body>
+</html>
