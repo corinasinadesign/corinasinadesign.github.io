@@ -1639,7 +1639,6 @@
   };
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
   let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mobileProjects = matchMedia('(max-width: 760px)');
   const mobileBand = matchMedia('(max-width:760px), (hover:none)');
   const hoverInput = matchMedia('(hover: hover) and (pointer: fine)');
   let touch = !hoverInput.matches;
@@ -1741,7 +1740,7 @@
     document.documentElement.style.setProperty('--header-height', Math.ceil($('header').getBoundingClientRect().height) + 'px');
     if (page === 'home') {
       tw = track.scrollWidth;
-      $('.proj').style.height = mobileProjects.matches ? '' : (tw - vw + vh) + 'px'
+      $('.proj').style.height = (tw - vw + vh) + 'px'
     }
     secs.forEach(s => {
       const r = s.getBoundingClientRect();
@@ -1904,16 +1903,14 @@
         band.style.transform = '';
       }
       // progetti: scroll orizzontale con parallasse
-      const nativeScroll = mobileProjects.matches;
-      const dist = nativeScroll ? track.scrollWidth - track.clientWidth : tw - vw;
-      const pp = nativeScroll ? clamp(track.scrollLeft / Math.max(1, dist)) : stickP(M.proj);
-      track.style.transform = nativeScroll ? '' : `translateX(${-pp*dist}px)`;
+      const pp = stickP(M.proj), dist = tw - vw;
+      track.style.transform = `translateX(${-pp*dist}px)`;
       pb.style.transform = `scaleX(${pp})`;
       cards.forEach(c => {
         const e = c.el, d = clamp((e.offsetLeft + e.offsetWidth / 2 - pp * dist - vw / 2) / vw, -1.2, 1.2);
-        e.style.transform = reduce || nativeScroll ? '' : `scale(${1-Math.min(Math.abs(d),1)*.1})`;
-        c.sh.style.transform = reduce || nativeScroll ? '' : `translate(${d*-28}%,${d*14}%) rotate(${d*90}deg)`;
-        c.ct.style.transform = reduce || nativeScroll ? '' : `translateX(${d*-14}%)`
+        e.style.transform = reduce ? '' : `scale(${1-Math.min(Math.abs(d),1)*.1})`;
+        c.sh.style.transform = reduce ? '' : `translate(${d*-28}%,${d*14}%) rotate(${d*90}deg)`;
+        c.ct.style.transform = reduce ? '' : `translateX(${d*-14}%)`
       });
       // chi sono: ingresso graduale del cerchio e parallasse
       const ab = M.about, ap = clamp((sy + vh - ab._t) / (ab._h + vh));
@@ -2042,22 +2039,29 @@
   const SC = [...document.querySelectorAll('.sc')], TR = [...document.querySelectorAll('.tr')], face = $('#face'), eyes = [...document.querySelectorAll('.eye')],
   mouth = $('.mouth');
   let touchLookUntil = 0;
-  face.addEventListener('pointerdown', event => {
-    if (reduce || event.pointerType !== 'touch') return;
-    mx = event.clientX;
-    my = event.clientY;
-    touchLookUntil = performance.now() + 1000;
-  });
+  let touchX = 0, touchY = 0;
+  function followFinger(event) {
+    if (reduce || !event.touches.length) return;
+    touchX = event.touches[0].clientX;
+    touchY = event.touches[0].clientY;
+    touchLookUntil = performance.now() + 1200;
+  }
+  for (const type of ['touchstart', 'touchmove']) {
+    face.closest('.ah').addEventListener(type, followFinger, {passive:true});
+  }
   function aboutFrame(t, vel) {
     pump(at, t);
-    const follow = act || (touch && !reduce && t < touchLookUntil);
-    const fr = face.getBoundingClientRect(), fx = fr.left + fr.width / 2, fy = fr.top + fr.height / 2, tx = follow ? mx: fx + Math.cos(t / 1700) * 300,
-    ty = follow ? my: fy + Math.sin(t / 1500) * 200;
+    const finger = touch && !reduce && t < touchLookUntil;
+    const fr = face.getBoundingClientRect(), fx = fr.left + fr.width / 2, fy = fr.top + fr.height / 2;
+    const tx = finger ? touchX : act ? mx : fx + Math.cos(t / 1050) * fr.width;
+    const ty = finger ? touchY : act ? my : fy + Math.sin(t / 1550) * fr.height * .65;
     eyes.forEach(e => {
-      const r = e.getBoundingClientRect(), a = Math.atan2(ty - (r.top + r.height / 2), tx - (r.left + r.width / 2)), d = r.width * .22;
-      e.firstElementChild.style.transform = reduce ? '' : `translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`
+      const r = e.getBoundingClientRect(), a = Math.atan2(ty - (r.top + r.height / 2), tx - (r.left + r.width / 2)), d = r.width * .25;
+      e.firstElementChild.style.transform = reduce ? '' : `translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`;
     });
-    face.style.transform = reduce ? '' : `translateY(${Math.sin(t/900)*8}px) rotate(${(touch ? Math.sin(t/1450)*6 : clamp(sy/vh)*35)}deg)`;
+    if (reduce) face.style.transform = '';
+    else if (touch) face.style.transform = `translate(${Math.sin(t/1100)*14}px,${Math.cos(t/850)*10}px) rotate(${Math.sin(t/1100)*10}deg)`;
+    else face.style.transform = `translateY(${Math.sin(t/900)*8}px) rotate(${clamp(sy/vh)*35}deg)`;
     mouth.style.height = (reduce ? 6 : 6 + clamp(Math.abs(vel) * .12, 0, 26)) + '%';
     SC.forEach((c, i) => {
       const nx = SC[i + 1];
@@ -2618,7 +2622,7 @@
   // le card scorrono in orizzontale: con la tastiera portiamo in vista quella con il focus
   document.addEventListener('focusin', e => {
     const c = e.target.closest && e.target.closest('.card');
-    if (!c || page !== 'home' || mobileProjects.matches) return;
+    if (!c || page !== 'home') return;
     const go2 = () => {
       const cl = c.getBoundingClientRect().left - track.getBoundingClientRect().left, x = clamp(cl + c.offsetWidth / 2 - vw / 2, 0, tw - vw);
       scrollTo(0, M.proj._t + x);
