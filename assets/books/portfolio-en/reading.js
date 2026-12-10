@@ -94,7 +94,7 @@ window.BOOK_READING = [
     "description": "The Lamplighter’s lantern frames the chocolate in a poster displayed at a bus shelter."
   },
   {
-    "text": "corinasina.design@gmail.com",
+    "text": "corinasina.design@gmail.com\ncorinasinadesign.github.io",
     "description": "On the back cover, blue, pink and lime bands frame Corina Sina’s name and email address."
   }
 ];

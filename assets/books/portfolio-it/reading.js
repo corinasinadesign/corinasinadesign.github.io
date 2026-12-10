@@ -94,7 +94,7 @@ window.BOOK_READING = [
     "description": "La lanterna del Lampionaio incornicia il cioccolatino in un manifesto esposto alla fermata dell’autobus."
   },
   {
-    "text": "corinasina.design@gmail.com",
+    "text": "corinasina.design@gmail.com\ncorinasinadesign.github.io",
     "description": "Sul retro, bande blu, rosa e giallo-verdi incorniciano la firma di Corina Sina e il contatto email."
   }
 ];

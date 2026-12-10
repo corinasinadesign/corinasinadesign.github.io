@@ -180,7 +180,10 @@
           if (internal) {
             link.type = 'button';
             link.onclick = () => { reset(target); jump.focus({preventScroll:true}); };
-          } else link.href = target;
+            } else {
+              link.href = target;
+              link.target = '_top';
+            }
           leaf.append(link);
         }
       }

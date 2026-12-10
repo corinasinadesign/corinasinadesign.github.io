@@ -29,7 +29,7 @@ window.PORTFOLIO_BOOK_LINKS = {"it": {"1": [{"label": "Vai all’indice", "targe
  "28": [{"label": "Torna all’indice", "target": 3, "rect": [90.742, 5.73, 5.301, 3.223]}],
  "29": [{"label": "Torna all’indice", "target": 3, "rect": [90.742, 5.73, 5.301, 3.223]}],
  "30": [{"label": "Torna all’indice", "target": 3, "rect": [90.741, 5.73, 5.303, 3.223]}],
- "31": [{"label": "Email · Corina Sina", "target": "mailto:corinasina.design@gmail.com", "rect": [47.421, 90.459, 26.844, 4.249]}]}, "en": {"1": [{"label": "Go to contents", "target": 3, "rect": [4.625, 14.877, 87.973, 23.971]}],
+ "31": [{"label": "Email · Corina Sina", "target": "mailto:corinasina.design@gmail.com", "rect": [47.421, 90.459, 26.844, 4.249]}, {"label": "corinasinadesign.github.io", "target": "https://corinasinadesign.github.io/", "rect": [47.803, 94.256, 20.099, 2.856]}]}, "en": {"1": [{"label": "Go to contents", "target": 3, "rect": [4.625, 14.877, 87.973, 23.971]}],
  "2": [{"label": "Back to contents", "target": 3, "rect": [92.83, 94.329, 2.459, 3.016]}],
  "3": [{"label": "Go to MOETE", "target": 4, "rect": [6.048, 38.684, 13.846, 3.502]}, {"label": "Go to Somnia", "target": 7, "rect": [32.721, 38.651, 13.905, 3.534]}, {"label": "Go to Tokyo Project", "target": 10, "rect": [59.419, 38.651, 17.867, 4.059]}, {"label": "Go to Musicultura", "target": 13, "rect": [9.612, 53.77, 16.207, 3.534]}, {"label": "Go to Sense and Sensibility", "target": 16, "rect": [36.284, 53.77, 24.162, 4.059]}, {"label": "Go to Floravie", "target": 19, "rect": [70.083, 53.77, 12.934, 3.534]}, {"label": "Go to Gran Sasso", "target": 22, "rect": [13.127, 68.922, 16.882, 3.502]}, {"label": "Go to Chupa Chups", "target": 25, "rect": [16.691, 84.021, 18.687, 4.046]}, {"label": "Go to El Principito", "target": 28, "rect": [43.464, 84.008, 17.436, 4.059]}],
  "4": [{"label": "Back to contents", "target": 3, "rect": [91.582, 92.999, 4.675, 2.994]}],
@@ -59,4 +59,4 @@ window.PORTFOLIO_BOOK_LINKS = {"it": {"1": [{"label": "Vai all’indice", "targe
  "28": [{"label": "Back to contents", "target": 3, "rect": [90.742, 5.73, 5.301, 3.223]}],
  "29": [{"label": "Back to contents", "target": 3, "rect": [90.742, 5.73, 5.301, 3.223]}],
  "30": [{"label": "Back to contents", "target": 3, "rect": [90.741, 5.73, 5.303, 3.223]}],
- "31": [{"label": "Email · Corina Sina", "target": "mailto:corinasina.design@gmail.com", "rect": [47.421, 90.459, 26.844, 4.249]}]}};
+ "31": [{"label": "Email · Corina Sina", "target": "mailto:corinasina.design@gmail.com", "rect": [47.421, 90.459, 26.844, 4.249]}, {"label": "corinasinadesign.github.io", "target": "https://corinasinadesign.github.io/", "rect": [47.803, 94.256, 20.099, 2.856]}]}};
