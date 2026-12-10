@@ -1640,6 +1640,7 @@
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
   let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobileProjects = matchMedia('(max-width: 760px)');
+  const mobileBand = matchMedia('(max-width:760px), (hover:none)');
   const hoverInput = matchMedia('(hover: hover) and (pointer: fine)');
   let touch = !hoverInput.matches;
   hoverInput.addEventListener('change', () => {
@@ -1890,12 +1891,13 @@
         w.style.opacity = reduce ? 1 : .14 + .86 * clamp((mp * 1.25 - i / n) * 9)
       });
       // fascia scorrevole, guidata dalla velocità di scroll
-      if (!reduce) {
+      if (!reduce && !mobileBand.matches) {
         const sp = 1.4 + dy * .5;
-        x1 -= sp;
         const w1 = r1.firstElementChild.scrollWidth / 2;
-        x1 = ((x1 % w1) - w1) % w1;
-        r1.style.transform = `translateX(${x1}px)`;
+        if (w1 > 0) {
+          x1 = (((x1 - sp) % w1) - w1) % w1;
+          r1.style.transform = `translateX(${x1}px)`;
+        }
         band.style.transform = `skewY(${clamp(vel*.03,-6,6)}deg)`
       } else {
         r1.style.transform = '';

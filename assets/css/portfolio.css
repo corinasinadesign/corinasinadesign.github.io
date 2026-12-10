@@ -224,6 +224,7 @@ h1.free .l {
 }
 
 .row {
+  display: flex;
   white-space: nowrap;
   font-family: var(--display);
   font-weight: 800;
@@ -232,6 +233,14 @@ h1.free .l {
   line-height: 1;
   letter-spacing: -.03em;
   width: max-content
+}
+
+#r1 .row > span { flex:none; padding-inline-end:.25em; }
+@keyframes disciplines-scroll {
+  to { transform:translateX(-50%); }
+}
+@media (max-width:760px), (hover:none) {
+  html:not(.a-calm) #r1 .row { animation:disciplines-scroll 40s linear infinite; }
 }
 
 .proj .stick {
