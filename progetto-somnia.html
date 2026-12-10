@@ -26,7 +26,16 @@
     <link rel="stylesheet" href="assets/css/project-colors.css?v=3">
     <link rel="stylesheet" href="assets/css/portfolio.css?v=touch-band-2">
     <script src="assets/js/language.js?v=language-24" defer></script>
-    <script src="assets/js/mobile-band.js" defer></script>
+    <script>
+      if (new URLSearchParams(location.search).has('verifica-fascia')) {
+        window.addEventListener('load', () => {
+          const script = document.createElement('script');
+          script.src = 'assets/js/check-band.js';
+          document.head.append(script);
+        });
+      }
+    </script>
+    <script src="assets/js/mobile-band.js?v=2" defer></script>
     <script src="assets/js/portfolio.js?v=touch-band-3" defer></script>
     <script src="assets/js/lab-mobile.js?v=lab-touch-8" defer></script>
     <script src="assets/js/mobile-menu.js" defer></script>

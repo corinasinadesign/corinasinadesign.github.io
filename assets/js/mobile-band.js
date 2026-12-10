@@ -4,6 +4,7 @@
   const copy = viewport.querySelector('.row > span');
   const mobile = matchMedia('(max-width:760px), (hover:none)');
   const root = document.documentElement;
+  const diagnose = new URLSearchParams(location.search).has('verifica-fascia');
   let visible = false;
   let touching = false;
   let timer;
@@ -11,6 +12,7 @@
   let previous = 0;
   let fraction = 0;
   let period = copy.offsetWidth;
+  let sampleTime = 0;
 
   function advance(now) {
     const distance = (previous ? Math.min(now - previous, 100) * .08 : 0) + fraction;
@@ -18,10 +20,15 @@
     const pixels = Math.floor(distance);
     fraction = distance - pixels;
     if (pixels && period) viewport.scrollLeft = (viewport.scrollLeft + pixels) % period;
+    if (diagnose && now - sampleTime >= 250) {
+      sampleTime = now;
+      viewport.dataset.bandTick = String(Math.round(now));
+    }
     frame = requestAnimationFrame(advance);
   }
 
   function sync() {
+    if (diagnose) viewport.dataset.bandState = !mobile.matches ? 'layout desktop' : !visible ? 'fascia fuori vista' : touching ? 'tocco in corso' : timer ? 'pausa dopo il tocco' : document.hidden ? 'scheda in background' : root.classList.contains('a-calm') ? 'movimento ridotto' : 'avviata';
     if (mobile.matches && visible && !touching && !timer && !document.hidden && !root.classList.contains('a-calm')) {
       if (frame === null) frame = requestAnimationFrame(advance);
     } else {
